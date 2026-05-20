@@ -1,0 +1,71 @@
+export const getQueryFields = (listSystems = []) => [
+    {
+        // labelWidth: '150px',
+        name: "unit",
+        label: "机组",
+        type: "select",
+        dict: 'CREW_NUMBER'
+    },
+    {
+        // labelWidth: '150px',
+        name: "systemCode",
+        label: "系统",
+        type: "select",
+        options: [...listSystems]
+    }
+]
+export const baseTableConfig = [
+    {
+        key: 'code',
+        label: '试验报告编码',
+    },
+    {
+        key: 'name',
+        label: '试验名称',
+    },
+    {
+        key: 'status',
+        label: '状态',
+    },
+    {
+        key: 'remark',
+        label: '备注',
+    },
+]
+export const getTableConfig = (edit = false) => { 
+    return [
+        {
+          key: 'actionType',
+          label: '操作类型',
+          width: 100,
+          minWidth: 100,
+          type: 'slot',
+          disabled: edit,
+          show: true
+        },
+        {
+            key: 'code',
+            label: '试验报告编码',
+            type: edit ? 'input' : 'text',
+            show: true
+        },
+        {
+            key: 'name',
+            label: '试验名称',
+            type: edit ? 'input' : 'text',
+            show: true
+        },
+        {
+            key: 'status',
+            label: '状态',
+            type: edit ? 'input' : 'text',
+            show: true
+        },
+        {
+            key: 'remark',
+            label: '备注',
+            type: edit ? 'input' : 'text',
+            show: true
+        }
+    ]
+} 
